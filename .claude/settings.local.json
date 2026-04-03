@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(npm --version)",
+      "Read(//usr/local/bin/**)",
+      "Read(//usr/bin/**)",
+      "Bash(cmd.exe /c 'where node')",
+      "Bash(cmd.exe /c \"for %I in \\(\"\"C:\\\\Program Files\\\\nodejs\\\\node.exe\"\"\\) do echo %~sI\")",
+      "Bash(ls /c/workspace/creativecorner/recast-frontend/node_modules/.bin/vite*)",
+      "Bash(ls /c/workspace/creativecorner/recast-backend/gradlew*)",
+      "Bash(cmd.exe /c \"where gradle\")",
+      "Bash(cmd.exe /c \"where java\")",
+      "Read(//c/Program Files/Java/**)",
+      "Read(//c/Program Files/**)",
+      "Bash(curl -L -o /c/workspace/creativecorner/recast-backend/gradle/wrapper/gradle-wrapper.jar \"https://github.com/gradle/gradle/raw/v8.10.0/gradle/wrapper/gradle-wrapper.jar\" --silent --show-error)"
+    ]
+  }
+}

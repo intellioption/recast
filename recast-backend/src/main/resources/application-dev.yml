@@ -1,0 +1,59 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/recast
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  # Disable Redis — not needed in dev
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+
+# --- Dev overrides ---
+app:
+  local-storage:
+    dir: ./dev-storage
+
+  claude:
+    api-key: ${CLAUDE_API_KEY}
+    model: claude-sonnet-4-6
+    base-url: https://api.anthropic.com/v1
+
+  remotion:
+    base-url: http://localhost:3001
+
+  elevenlabs:
+    api-key: ${ELEVENLABS_API_KEY:}
+
+  did:
+    api-key: ${DID_API_KEY:}
+
+  # Shotstack kept for reference, not used with Remotion
+  shotstack:
+    api-key: ${SHOTSTACK_API_KEY:}
+    base-url: https://api.shotstack.io/edit/stage
+
+  # Dummy AWS values — not used in dev (LocalStorageService takes over)
+  aws:
+    region: us-east-1
+    bucket-name: dev-local
+    access-key: dev
+    secret-key: dev
+
+  # BLS / Adzuna — falls back to static data automatically if keys missing
+  bls:
+    api-key: ${BLS_API_KEY:}
+    base-url: https://api.bls.gov/publicAPI/v2
+
+  adzuna:
+    app-id: ${ADZUNA_APP_ID:}
+    api-key: ${ADZUNA_API_KEY:}
+    base-url: https://api.adzuna.com/v1/api
